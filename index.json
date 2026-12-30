@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T12:00:00Z",
+  "updatedAt": "2026-12-30T12:10:00Z",
   "plugins": [
     {
       "id": "com.sunbuge.idea-notes",
@@ -10,9 +10,9 @@
         "en": "Quick idea notes in the editor right rail; click to copy. Notes are kept in plugin private storage (up to 50)."
       },
       "author": "SunBuge",
-      "latest": "1.0.0",
-      "downloadUrl": "https://github.com/SunBuge/novel-editer-idea-notes/releases/download/v1.0.0/com.sunbuge.idea-notes-1.0.0.zip",
-      "sha256": "9ca2634ab1f42b44e6c7b860ccbbcb8de5e21c9d481e8c9aa5d58bb646844e69",
+      "latest": "1.0.1",
+      "downloadUrl": "https://github.com/SunBuge/novel-editer-idea-notes/releases/download/v1.0.1/com.sunbuge.idea-notes-1.0.1.zip",
+      "sha256": "4a2e5653bf73641ecdff27428e365cf7f91eb63ebd1a4388e42a39d3ea4d9164",
       "repo": "https://github.com/SunBuge/novel-editer-idea-notes",
       "permissions": ["storage", "clipboard.write", "notify"],
       "categories": ["写作辅助", "便签"],
@@ -29,9 +29,9 @@
         "en": "Random story prompts (plot, character, setting, dialogue) in the editor right rail; copy to clipboard with a single click. Requires only clipboard write."
       },
       "author": "SunBuge",
-      "latest": "1.0.0",
-      "downloadUrl": "https://raw.githubusercontent.com/SunBuge/novel-editer-plugins-index/main/packages/prompt-cards-1.0.0.zip",
-      "sha256": "bafd540991aa10eec89606d93857bf7f3484ffd95aa167fc5cbc476ecd4c4103",
+      "latest": "1.0.1",
+      "downloadUrl": "https://raw.githubusercontent.com/SunBuge/novel-editer-plugins-index/main/packages/prompt-cards-1.0.1.zip",
+      "sha256": "a9af005dd550bab1eeb19ccdb10cea56239e4a8a07d5e44e7bc10411aeb96b25",
       "permissions": ["clipboard.write"],
       "categories": ["写作辅助", "灵感"],
       "screenshots": [

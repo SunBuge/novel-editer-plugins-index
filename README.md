@@ -17,13 +17,13 @@
 
 | 插件 | 版本 | 作者 | 权限 | 安装包 | 截图 |
 | --- | --- | --- | --- | --- | --- |
-| 灵感便签（`com.sunbuge.idea-notes`） | 1.0.0 | SunBuge | `storage`、`clipboard.write`、`notify` | [Release 资产](https://github.com/SunBuge/novel-editer-idea-notes/releases/download/v1.0.0/com.sunbuge.idea-notes-1.0.0.zip) | [`screenshots/idea-notes.png`](./screenshots/idea-notes.png) |
-| 写作提示（`com.sunbuge.prompt-cards`） | 1.0.0 | SunBuge | `clipboard.write` | [`packages/prompt-cards-1.0.0.zip`](./packages/prompt-cards-1.0.0.zip) | [`screenshots/prompt-cards.png`](./screenshots/prompt-cards.png) |
+| 灵感便签（`com.sunbuge.idea-notes`） | 1.0.1 | SunBuge | `storage`、`clipboard.write`、`notify` | [Release 资产](https://github.com/SunBuge/novel-editer-idea-notes/releases/download/v1.0.1/com.sunbuge.idea-notes-1.0.1.zip) | [`screenshots/idea-notes.png`](./screenshots/idea-notes.png) |
+| 写作提示（`com.sunbuge.prompt-cards`） | 1.0.1 | SunBuge | `clipboard.write` | [`packages/prompt-cards-1.0.1.zip`](./packages/prompt-cards-1.0.1.zip) | [`screenshots/prompt-cards.png`](./screenshots/prompt-cards.png) |
 
-- **灵感便签**：示例第三方插件，在编辑页右侧窄栏记录灵感便签（最多 50 条），点击复制到剪贴板，数据保存在插件私有存储中；分类「写作辅助 / 便签」。源码独立托管在 [`SunBuge/novel-editer-idea-notes`](https://github.com/SunBuge/novel-editer-idea-notes)，由该仓库的 Release 工作流按 tag 自动打包发布，安装包来自其 `v1.0.0` Release 资产。
+- **灵感便签**：示例第三方插件，在编辑页右侧窄栏记录灵感便签（最多 50 条），点击复制到剪贴板，数据保存在插件私有存储中；分类「写作辅助 / 便签」。源码独立托管在 [`SunBuge/novel-editer-idea-notes`](https://github.com/SunBuge/novel-editer-idea-notes)，由该仓库的 Release 工作流按 tag 自动打包发布，安装包来自其 `v1.0.1` Release 资产。
 - **写作提示**：示例第三方插件，在编辑页右侧窄栏随机给出一句情节 / 人物 / 场景 / 对话的写作提示，可切换分类、换一条并一键复制；只申请 `clipboard.write` 一个权限；分类「写作辅助 / 灵感」。
 
-两个安装包均未签名，安装确认卡片会标注「未签名」。灵感便签的源仓库基于模板仓库 [`SunBuge/novel-editer-plugin-template`](https://github.com/SunBuge/novel-editer-plugin-template) 创建，写作提示的源码位于写作助手项目的 `plugins-samples/prompt-cards/`。
+两个安装包均已由发布者 `sunbuge`（Ed25519；公钥 `a61b378eaaf08bb7732b5be57e8f351f723eda665b5caebe1bfeda4fec54ebdb`）签名，包内含 `signature.json`；应用内置信任该官方发布者公钥。**从「插件市场」安装时强制要求签名有效且公钥受信任**：未签名、公钥不受信任、签名无效或已吊销的包无法从市场安装（从「从 zip 导入」或 GitHub 直链安装时，未签名 / 不受信任仅提示，无效 / 已吊销仍禁止）。灵感便签的源仓库基于模板仓库 [`SunBuge/novel-editer-plugin-template`](https://github.com/SunBuge/novel-editer-plugin-template) 创建，写作提示的源码位于写作助手项目的 `plugins-samples/prompt-cards/`。
 
 市场截图放在本仓库 `screenshots/` 目录（640×400、16:10 的示意图，PNG），通过 `screenshots` 字段以 raw 链接加入 `index.json`，在「插件市场」卡片上以 208×130 缩略图展示（宿主下载并缓存，单张 ≤512KB）。
 
@@ -77,14 +77,15 @@
 
 1. 下载 `downloadUrl` 并校验其 SHA-256 与 `sha256` 一致；
 2. 校验包内 `manifest.json` 的 `id`、`version` 与索引条目一致；
-3. 按本机 `plugins/trusted_keys.json`（受信任公钥）与 `plugins/revocations.json`（吊销列表）校验包内 `signature.json`（若提供）；
-4. 弹出安装确认卡片（权限、签名状态、升降级关系），**用户确认后**才写入插件目录。
+3. **校验签名（市场安装强制）**：包内 `signature.json` 必须由受信任公钥签名且签名有效——受信任公钥包括应用内置的官方发布者 `sunbuge`（公钥 `a61b378eaaf08bb7732b5be57e8f351f723eda665b5caebe1bfeda4fec54ebdb`）以及本机 `plugins/trusted_keys.json` 中追加（同 `keyId` 时覆盖内置）的公钥；`plugins/revocations.json` 可吊销密钥或整包。未签名、公钥不受信任、签名无效或已吊销的包都会被禁用「确认安装」并在卡片中显示原因；
+4. 通过后弹出安装确认卡片（权限、签名状态、升降级关系），**用户确认后**才写入插件目录。
 
 ## 发布一个新插件（维护者）
 
-1. 按插件协议准备 `manifest.json`、`main.js`、图标，打成 `.zip`（根目录直接包含 `manifest.json`）；
-2. 在 GitHub 发布 Release，上传该 `.zip` 作为资产（推荐，便于配合更新检查）；小插件或示例插件也可以直接把 zip 放进本仓库 `packages/` 目录，`downloadUrl` 使用对应 raw 链接；
-3. 准备 1~4 张插件界面截图（推荐 16:10，如 640×400；PNG / JPEG / WebP / GIF，单张 ≤512KB），上传到可公开访问的 https 地址（本仓库 `screenshots/` 目录的 raw 链接或 Release 资产），在索引条目的 `screenshots` 数组中填写；
-4. 计算 zip 的 SHA-256（PowerShell：`Get-FileHash .\demo-1.0.0.zip -Algorithm SHA256`）；
-5. 在 `index.json` 的 `plugins` 数组中追加条目，更新 `updatedAt`；
-6. 提交并推送到本仓库默认分支。
+1. 按插件协议准备 `manifest.json`、`main.js`、图标；
+2. **签名（从市场安装必须）**：用模板仓库的 `scripts/sign-plugin.mjs` 生成 `signature.json` 并一起打包（`node scripts/sign-plugin.mjs . <keyId> <私钥种子> manifest.json main.js icon.svg`；或在 GitHub 仓库配置 Secret `PLUGIN_SIGNING_KEY` 与变量 `PLUGIN_KEY_ID`，推 tag 时由 `release.yml` 自动签名）；把公钥（`--pubkey <种子>` 可输出）写进索引说明，让用户加入本机 `plugins/trusted_keys.json`（官方示例发布者 `sunbuge` 已内置信任）；
+3. 打成 `.zip`（根目录直接包含 `manifest.json`、`main.js`、`icon.svg`、`signature.json`），在 GitHub 发布 Release 上传该 zip 作为资产（推荐，便于配合更新检查）；小插件或示例插件也可以直接把 zip 放进本仓库 `packages/` 目录，`downloadUrl` 使用对应 raw 链接；
+4. 准备 1~4 张插件界面截图（推荐 16:10，如 640×400；PNG / JPEG / WebP / GIF，单张 ≤512KB），上传到可公开访问的 https 地址（本仓库 `screenshots/` 目录的 raw 链接或 Release 资产），在索引条目的 `screenshots` 数组中填写；
+5. 计算 zip 的 SHA-256（PowerShell：`Get-FileHash .\demo-1.0.0.zip -Algorithm SHA256`）；
+6. 在 `index.json` 的 `plugins` 数组中追加条目，更新 `updatedAt`；
+7. 提交并推送到本仓库默认分支。
