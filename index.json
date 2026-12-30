@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T19:38:00Z",
+  "updatedAt": "2026-12-30T11:49:00Z",
   "plugins": [
     {
       "id": "com.sunbuge.idea-notes",
@@ -11,8 +11,9 @@
       },
       "author": "SunBuge",
       "latest": "1.0.0",
-      "downloadUrl": "https://raw.githubusercontent.com/SunBuge/novel-editer-plugins-index/main/packages/idea-notes-1.0.0.zip",
-      "sha256": "3413a9a27720cf608aff591a9077d35baf3168513a549f80294be8f77d8b1fee",
+      "downloadUrl": "https://github.com/SunBuge/novel-editer-idea-notes/releases/download/v1.0.0/com.sunbuge.idea-notes-1.0.0.zip",
+      "sha256": "9ca2634ab1f42b44e6c7b860ccbbcb8de5e21c9d481e8c9aa5d58bb646844e69",
+      "repo": "https://github.com/SunBuge/novel-editer-idea-notes",
       "permissions": ["storage", "clipboard.write", "notify"],
       "categories": ["写作辅助", "便签"],
       "minAppVersion": "0.1.0"

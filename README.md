@@ -17,13 +17,13 @@
 
 | 插件 | 版本 | 作者 | 权限 | 安装包 |
 | --- | --- | --- | --- | --- |
-| 灵感便签（`com.sunbuge.idea-notes`） | 1.0.0 | SunBuge | `storage`、`clipboard.write`、`notify` | [`packages/idea-notes-1.0.0.zip`](./packages/idea-notes-1.0.0.zip) |
+| 灵感便签（`com.sunbuge.idea-notes`） | 1.0.0 | SunBuge | `storage`、`clipboard.write`、`notify` | [Release 资产](https://github.com/SunBuge/novel-editer-idea-notes/releases/download/v1.0.0/com.sunbuge.idea-notes-1.0.0.zip) |
 | 写作提示（`com.sunbuge.prompt-cards`） | 1.0.0 | SunBuge | `clipboard.write` | [`packages/prompt-cards-1.0.0.zip`](./packages/prompt-cards-1.0.0.zip) |
 
-- **灵感便签**：示例第三方插件，在编辑页右侧窄栏记录灵感便签（最多 50 条），点击复制到剪贴板，数据保存在插件私有存储中；分类「写作辅助 / 便签」。
+- **灵感便签**：示例第三方插件，在编辑页右侧窄栏记录灵感便签（最多 50 条），点击复制到剪贴板，数据保存在插件私有存储中；分类「写作辅助 / 便签」。源码独立托管在 [`SunBuge/novel-editer-idea-notes`](https://github.com/SunBuge/novel-editer-idea-notes)，由该仓库的 Release 工作流按 tag 自动打包发布，安装包来自其 `v1.0.0` Release 资产。
 - **写作提示**：示例第三方插件，在编辑页右侧窄栏随机给出一句情节 / 人物 / 场景 / 对话的写作提示，可切换分类、换一条并一键复制；只申请 `clipboard.write` 一个权限；分类「写作辅助 / 灵感」。
 
-两个安装包均随本仓库 `packages/` 目录托管（经 raw 链接下载），未签名，安装确认卡片会标注「未签名」。源码分别位于写作助手项目的 `plugins-samples/idea-notes/` 与 `plugins-samples/prompt-cards/`。
+两个安装包均未签名，安装确认卡片会标注「未签名」。灵感便签的源仓库基于模板仓库 [`SunBuge/novel-editer-plugin-template`](https://github.com/SunBuge/novel-editer-plugin-template) 创建，写作提示的源码位于写作助手项目的 `plugins-samples/prompt-cards/`。
 
 ## index.json 格式
 
