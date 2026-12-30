@@ -4,7 +4,7 @@
 
 ## 在市场里使用
 
-打开应用主页左侧「插件市场」，在「市场索引地址」中填入以下任一地址并点击「加载市场索引」：
+应用内置的「插件市场」默认已填入下方 raw 地址，打开后直接点击「加载市场索引」即可；也可以在「市场索引地址」中改为其它任意 https 静态索引（GitHub Pages / 自建 CDN 等）：
 
 - 原始文件（raw）：
   `https://raw.githubusercontent.com/SunBuge/novel-editer-plugins-index/main/index.json`
