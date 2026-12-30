@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T11:49:00Z",
+  "updatedAt": "2026-12-30T12:00:00Z",
   "plugins": [
     {
       "id": "com.sunbuge.idea-notes",
@@ -16,6 +16,9 @@
       "repo": "https://github.com/SunBuge/novel-editer-idea-notes",
       "permissions": ["storage", "clipboard.write", "notify"],
       "categories": ["写作辅助", "便签"],
+      "screenshots": [
+        "https://raw.githubusercontent.com/SunBuge/novel-editer-plugins-index/main/screenshots/idea-notes.png"
+      ],
       "minAppVersion": "0.1.0"
     },
     {
@@ -31,6 +34,9 @@
       "sha256": "bafd540991aa10eec89606d93857bf7f3484ffd95aa167fc5cbc476ecd4c4103",
       "permissions": ["clipboard.write"],
       "categories": ["写作辅助", "灵感"],
+      "screenshots": [
+        "https://raw.githubusercontent.com/SunBuge/novel-editer-plugins-index/main/screenshots/prompt-cards.png"
+      ],
       "minAppVersion": "0.1.0"
     }
   ]
