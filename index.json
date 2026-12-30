@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T19:25:00Z",
+  "updatedAt": "2026-12-30T19:38:00Z",
   "plugins": [
     {
       "id": "com.sunbuge.idea-notes",
@@ -15,6 +15,21 @@
       "sha256": "3413a9a27720cf608aff591a9077d35baf3168513a549f80294be8f77d8b1fee",
       "permissions": ["storage", "clipboard.write", "notify"],
       "categories": ["写作辅助", "便签"],
+      "minAppVersion": "0.1.0"
+    },
+    {
+      "id": "com.sunbuge.prompt-cards",
+      "name": { "zh-CN": "写作提示", "en": "Writing Prompts" },
+      "description": {
+        "zh-CN": "在编辑页右侧窄栏随机给出一句情节、人物、场景或对话的写作提示，可一键复制到剪贴板；仅需剪贴板写入权限。",
+        "en": "Random story prompts (plot, character, setting, dialogue) in the editor right rail; copy to clipboard with a single click. Requires only clipboard write."
+      },
+      "author": "SunBuge",
+      "latest": "1.0.0",
+      "downloadUrl": "https://raw.githubusercontent.com/SunBuge/novel-editer-plugins-index/main/packages/prompt-cards-1.0.0.zip",
+      "sha256": "bafd540991aa10eec89606d93857bf7f3484ffd95aa167fc5cbc476ecd4c4103",
+      "permissions": ["clipboard.write"],
+      "categories": ["写作辅助", "灵感"],
       "minAppVersion": "0.1.0"
     }
   ]
