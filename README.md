@@ -71,6 +71,20 @@
 | `screenshots` | 否 | 截图地址列表：最多 4 张 **https** 图片（PNG / JPEG / WebP / GIF，单张 ≤512KB）；市场卡片以 208×130 缩略图展示，宿主下载并缓存到本地（推荐 16:10，如 640×400） |
 | `minAppVersion` | 否 | 最低宿主版本 |
 
+## 贡献与审核
+
+新增或更新插件请阅读 [`CONTRIBUTING.md`](./CONTRIBUTING.md)，并使用 Pull Request 模板提交。合并前请运行自动校验脚本（Node.js ≥ 18，无需安装依赖）：
+
+```bash
+node scripts/check-index.mjs                              # 校验本仓库 index.json（下载安装包、验签、截图）
+node scripts/check-index.mjs --trusted-keys ./keys.json   # 追加第三方发布者公钥（trusted_keys.json 格式，可多次）
+node scripts/check-index.mjs --offline                    # 只做结构校验（不联网）
+```
+
+脚本校验内容：索引结构；安装包 SHA-256；zip 内 `manifest.json` 的 `id` / `version` / `permissions` 与索引一致；`signature.json` 存在且 Ed25519 签名有效（受信任公钥 = 内置官方发布者 `sunbuge` + `--trusted-keys`）；`screenshots` 逐张下载且为受支持图片格式。任何一项失败时退出码为 1。
+
+审核清单、违规下架与吊销（`revocations.json`）流程见 [`CONTRIBUTING.md`](./CONTRIBUTING.md)。
+
 ## 安装时的校验
 
 应用从市场安装时会：
