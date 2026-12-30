@@ -13,6 +13,14 @@
 
 > 如果仓库名、用户名或默认分支不是 `SunBuge/novel-editer-plugins-index@main`，请替换为实际地址。
 
+## 当前收录
+
+| 插件 | 版本 | 作者 | 权限 | 安装包 |
+| --- | --- | --- | --- | --- |
+| 灵感便签（`com.sunbuge.idea-notes`） | 1.0.0 | SunBuge | `storage`、`clipboard.write`、`notify` | [`packages/idea-notes-1.0.0.zip`](./packages/idea-notes-1.0.0.zip) |
+
+「灵感便签」是示例第三方插件：在编辑页右侧窄栏记录灵感便签，点击复制到剪贴板，数据保存在插件私有存储中。安装包随本仓库 `packages/` 目录托管（经 raw 链接下载），未签名，安装确认卡片会标注「未签名」。
+
 ## index.json 格式
 
 ```json
@@ -65,7 +73,7 @@
 ## 发布一个新插件（维护者）
 
 1. 按插件协议准备 `manifest.json`、`main.js`、图标，打成 `.zip`（根目录直接包含 `manifest.json`）；
-2. 在 GitHub 发布 Release，上传该 `.zip` 作为资产；
+2. 在 GitHub 发布 Release，上传该 `.zip` 作为资产（推荐，便于配合更新检查）；小插件或示例插件也可以直接把 zip 放进本仓库 `packages/` 目录，`downloadUrl` 使用对应 raw 链接；
 3. 计算 zip 的 SHA-256（PowerShell：`Get-FileHash .\demo-1.0.0.zip -Algorithm SHA256`）；
 4. 在 `index.json` 的 `plugins` 数组中追加条目，更新 `updatedAt`；
 5. 提交并推送到本仓库默认分支。
