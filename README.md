@@ -1,0 +1,71 @@
+# 写作助手插件市场索引
+
+本仓库托管「写作助手（NovelEditer）」的在线插件市场索引文件 [`index.json`](./index.json)。
+
+## 在市场里使用
+
+打开应用主页左侧「插件市场」，在「市场索引地址」中填入以下任一地址并点击「加载市场索引」：
+
+- 原始文件（raw）：
+  `https://raw.githubusercontent.com/SunBuge/novel-editer-plugins-index/main/index.json`
+- GitHub Pages（需在仓库 Settings → Pages 中把 main 分支设为发布源）：
+  `https://sunbuge.github.io/novel-editer-plugins-index/index.json`
+
+> 如果仓库名、用户名或默认分支不是 `SunBuge/novel-editer-plugins-index@main`，请替换为实际地址。
+
+## index.json 格式
+
+```json
+{
+  "version": 1,
+  "updatedAt": "2026-12-30T00:00:00Z",
+  "plugins": [
+    {
+      "id": "com.example.demo",
+      "name": { "zh-CN": "示例插件", "en": "Demo Plugin" },
+      "description": { "zh-CN": "插件简介（可选）" },
+      "author": "example",
+      "repo": "https://github.com/example/novel-editer-demo",
+      "latest": "1.0.0",
+      "downloadUrl": "https://github.com/example/novel-editer-demo/releases/download/v1.0.0/demo-1.0.0.zip",
+      "sha256": "<zip 文件字节的 SHA-256，64 位小写十六进制>",
+      "permissions": ["storage", "clipboard.write"],
+      "categories": ["取名", "写作辅助"],
+      "minAppVersion": "0.1.0"
+    }
+  ]
+}
+```
+
+条目字段：
+
+| 字段 | 必填 | 说明 |
+| --- | --- | --- |
+| `id` | 是 | 插件唯一标识（反向域名风格，与包内 `manifest.json` 的 `id` 一致） |
+| `name` | 是 | 名称：字符串或 `{ "zh-CN": "…", "en": "…" }` |
+| `description` | 否 | 简介（同上，支持多语言） |
+| `author` | 否 | 作者 |
+| `repo` | 否 | GitHub 仓库地址（`owner/repo` 或 `https://github.com/owner/repo`），用于安装后的更新检查 |
+| `latest` | 是 | 最新版本号（SemVer，必须与包内 manifest 的 `version` 一致） |
+| `downloadUrl` | 是 | 插件 `.zip` 的 **https** 下载地址 |
+| `sha256` | 是 | `.zip` 文件字节的 SHA-256（64 位十六进制）；下载后必须一致，否则宿主拒绝安装 |
+| `permissions` | 否 | 展示用权限清单（须为宿主已知权限） |
+| `categories` | 否 | 分类标签（市场页可据此筛选） |
+| `minAppVersion` | 否 | 最低宿主版本 |
+
+## 安装时的校验
+
+应用从市场安装时会：
+
+1. 下载 `downloadUrl` 并校验其 SHA-256 与 `sha256` 一致；
+2. 校验包内 `manifest.json` 的 `id`、`version` 与索引条目一致；
+3. 按本机 `plugins/trusted_keys.json`（受信任公钥）与 `plugins/revocations.json`（吊销列表）校验包内 `signature.json`（若提供）；
+4. 弹出安装确认卡片（权限、签名状态、升降级关系），**用户确认后**才写入插件目录。
+
+## 发布一个新插件（维护者）
+
+1. 按插件协议准备 `manifest.json`、`main.js`、图标，打成 `.zip`（根目录直接包含 `manifest.json`）；
+2. 在 GitHub 发布 Release，上传该 `.zip` 作为资产；
+3. 计算 zip 的 SHA-256（PowerShell：`Get-FileHash .\demo-1.0.0.zip -Algorithm SHA256`）；
+4. 在 `index.json` 的 `plugins` 数组中追加条目，更新 `updatedAt`；
+5. 提交并推送到本仓库默认分支。
